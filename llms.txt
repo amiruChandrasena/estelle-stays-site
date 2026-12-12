@@ -1,0 +1,30 @@
+# Estelle Melbourne Realty
+
+> Fully managed short-stay apartments in Melbourne, Victoria. Guests book on Airbnb. Owners can request a fully managed service that covers listings, pricing, guests, cleaning, maintenance and a monthly report.
+
+## Apartments
+
+- [3-bedroom apartment, Queensbridge, Southbank](/units/queensbridge-5708.html): hosted by an Airbnb Superhost
+- [3-bedroom apartment, Little Lonsdale, Melbourne CBD](/units/little-lonsdale-2304.html): hosted by an Airbnb Superhost
+- [2-bedroom apartment, Little Lonsdale, Melbourne CBD](/units/little-lonsdale-3501.html): hosted by an Airbnb Superhost
+- [2-bedroom apartment, Australia 108, Melbourne](/units/australia-108-3904.html): hosted by an Airbnb Superhost
+- [2-bedroom apartment, Flinders, Melbourne CBD](/units/flinders-3116.html): hosted by an Airbnb Superhost
+- [3-bedroom apartment, Clarendon, Southbank](/units/clarendon-4002.html): hosted by an Airbnb Superhost
+- [2-bedroom apartment, Clarke, Southbank](/units/clarke-3503.html): hosted by an Airbnb Superhost
+- [2-bedroom apartment, Batman, Melbourne](/units/batman-1413.html): hosted by an Airbnb Superhost
+- [3-bedroom apartment, Hoff, Melbourne](/units/hoff-1605.html): hosted by an Airbnb Superhost
+
+## Owners
+
+- [For owners](/owners.html): fully managed short-stay service for Melbourne apartment owners
+- [Request an owner call](/contact.html)
+
+## Guests
+
+- [FAQ](/faq.html): booking, check-in, cancellations and the Victorian short-stay levy
+- [Guest enquiry](/book.html): ask about dates or an apartment before booking on Airbnb
+
+## Company
+
+- [About](/about.html)
+- [All apartments](/units.html)

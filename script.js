@@ -1,0 +1,118 @@
+const ENQUIRY_EMAIL = "hello@estellestays.au";
+
+document.documentElement.classList.add("js");
+
+const toggle = document.querySelector(".nav-toggle");
+const nav = document.getElementById("nav");
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+}
+
+document.querySelectorAll("form.enquiry").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const status = form.querySelector(".status");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const lines = [];
+    for (const [key, value] of new FormData(form).entries()) {
+      if (value) lines.push(key + ": " + value);
+    }
+    const subject = encodeURIComponent((form.dataset.subject || "Website enquiry"));
+    const body = encodeURIComponent(lines.join("\n"));
+    window.location.href = "mailto:" + ENQUIRY_EMAIL + "?subject=" + subject + "&body=" + body;
+    if (status) {
+      status.textContent = "Your email app should open with your message. If it does not, write to " + ENQUIRY_EMAIL + " directly.";
+    }
+  });
+});
+
+// Home page: slowly rotating photo backdrop (static when reduced motion is on).
+const slides = document.querySelectorAll(".slides img");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (slides.length > 1 && !reduceMotion) {
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove("on");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("on");
+  }, 6000);
+}
+
+// Apartments page: filter cards by bedroom count.
+const filterBar = document.querySelector("[data-beds][role='group'], .filters");
+if (filterBar) {
+  const buttons = filterBar.querySelectorAll("button[data-beds]");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const wanted = button.dataset.beds;
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      document.querySelectorAll(".unit-card").forEach((card) => {
+        card.hidden = !(wanted === "all" || card.dataset.beds === wanted);
+      });
+    });
+  });
+}
+
+// Apartment pages: full-screen photo viewer with keyboard and swipe-free navigation.
+const shots = Array.from(document.querySelectorAll("a.shot"));
+if (shots.length && typeof HTMLDialogElement === "function") {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", "Photo viewer");
+  dialog.innerHTML =
+    '<img alt="">' +
+    '<button type="button" class="lb-prev" aria-label="Previous photo">&#8249;</button>' +
+    '<button type="button" class="lb-next" aria-label="Next photo">&#8250;</button>' +
+    '<button type="button" class="lb-close" aria-label="Close photo viewer">&times;</button>';
+  document.body.appendChild(dialog);
+  const image = dialog.querySelector("img");
+  let index = 0;
+
+  const show = (i) => {
+    index = (i + shots.length) % shots.length;
+    const link = shots[index];
+    image.src = link.getAttribute("href");
+    image.alt = link.querySelector("img").alt;
+  };
+
+  shots.forEach((link, i) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      show(i);
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector(".lb-prev").addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".lb-next").addEventListener("click", () => show(index + 1));
+  dialog.querySelector(".lb-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!dialog.open) return;
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+}
+
+// Scroll reveal for cards and galleries.
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("in"));
+}
