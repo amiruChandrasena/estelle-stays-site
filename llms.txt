@@ -1,31 +1,41 @@
 # Estelle Stays
 
-> Fully managed short-stay apartments in Melbourne, Victoria. Guests book on Airbnb. Owners can request a fully managed service that covers listings, pricing, guests, cleaning, maintenance and a monthly report.
+> Fully managed short-stay apartments in Melbourne, Victoria. Guests book on Airbnb. Owners get the listing, pricing, guests, cleaning, maintenance and a monthly report for a flat 20% of gross booking revenue.
 
 ## Apartments
 
-- [3-bedroom apartment, Queensbridge, Southbank](/units/queensbridge-5708.html): hosted by an Airbnb Superhost
-- [3-bedroom apartment, Little Lonsdale, Melbourne CBD](/units/little-lonsdale-2304.html): hosted by an Airbnb Superhost
-- [2-bedroom apartment, Little Lonsdale, Melbourne CBD](/units/little-lonsdale-3501.html): hosted by an Airbnb Superhost
-- [2-bedroom apartment, Australia 108, Melbourne](/units/australia-108-3904.html): hosted by an Airbnb Superhost
-- [2-bedroom apartment, Flinders, Melbourne CBD](/units/flinders-3116.html): hosted by an Airbnb Superhost
-- [3-bedroom apartment, Clarendon, Southbank](/units/clarendon-4002.html): hosted by an Airbnb Superhost
-- [2-bedroom apartment, Clarke, Southbank](/units/clarke-3503.html): hosted by an Airbnb Superhost
-- [2-bedroom apartment, Batman, Melbourne](/units/batman-1413.html): hosted by an Airbnb Superhost
-- [3-bedroom apartment, Hoff, Melbourne](/units/hoff-1605.html): hosted by an Airbnb Superhost
+- [3-bedroom, Queensbridge, Southbank](/units/queensbridge-5708.html): Airbnb 4.79 (71 reviews) · Nov 2026: 77% occupancy, $391 avg nightly
+- [3-bedroom, Little Lonsdale, Melbourne CBD](/units/little-lonsdale-2304.html): Airbnb 4.89 (18 reviews) · Nov 2026: 80% occupancy, $414 avg nightly
+- [2-bedroom, Little Lonsdale, Melbourne CBD](/units/little-lonsdale-3501.html): Airbnb 4.83 (64 reviews) · Nov 2026: 93% occupancy, $274 avg nightly
+- [2-bedroom, Australia 108, Melbourne [confirm suburb]](/units/australia-108-3904.html): Airbnb 4.56 (34 reviews) · Nov 2026: 90% occupancy, $202 avg nightly
+- [2-bedroom, Flinders, Melbourne CBD](/units/flinders-3116.html): Airbnb 4.96 (67 reviews) · Nov 2026: 93% occupancy, $198 avg nightly
+- [2-bedroom, Clarke, Southbank](/units/clarke-3503.html): Airbnb 4.73 (11 reviews) · Nov 2026: 90% occupancy, $198 avg nightly
+- [2-bedroom, Batman, Melbourne [confirm suburb]](/units/batman-1413.html): Airbnb 4.71 (49 reviews)
+- [3-bedroom, Clarendon, Southbank](/units/clarendon-4002.html): Airbnb 4.58 (43 reviews) · Nov 2026: 67% occupancy, $459 avg nightly
+- [3-bedroom, Hoff, Melbourne [confirm suburb]](/units/hoff-1605.html): Airbnb rating not shown · Nov 2026: 77% occupancy, $405 avg nightly
+
+## Suburbs
+
+- [Southbank](/suburbs/southbank.html)
+- [Melbourne CBD](/suburbs/melbourne-cbd.html)
+- [Docklands](/suburbs/docklands.html)
+- [South Yarra](/suburbs/south-yarra.html)
+- [St Kilda](/suburbs/st-kilda.html)
+- [Richmond](/suburbs/richmond.html)
 
 ## Owners
 
-- [For owners](/owners.html): fully managed short-stay service for Melbourne apartment owners
+- [Melbourne short-stay guide](/short-stay-guide.html): costs, the 7.5% levy, real occupancy and the best suburbs, answered plainly
+- [For owners](/owners.html)
+- [Fees & costs](/fees.html)
 - [Request an owner call](/contact.html)
 
 ## Guests
 
 - [FAQ](/faq.html): booking, check-in, cancellations and the Victorian short-stay levy
-- [Guest enquiry](/book.html): ask about dates or an apartment before booking on Airbnb
+- [Guest enquiry](/book.html)
 
 ## Company
 
 - [About](/about.html)
-- [Fees & costs](/fees.html)
 - [All apartments](/units.html)
