@@ -101,7 +101,10 @@ if (shots.length && typeof HTMLDialogElement === "function") {
   });
 }
 
-// Scroll reveal for cards and galleries.
+// Scroll reveal: tag common content so it fades in as you scroll.
+const revealSel = ".block .kicker, .block h2, .block .intro, .steps > li, .checklist > li, .facts, .cta-band .wrap, .grid.three > div";
+document.querySelectorAll(revealSel).forEach((el) => el.classList.add("reveal"));
+
 const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !reduceMotion) {
   const observer = new IntersectionObserver((entries) => {
@@ -115,4 +118,32 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   revealItems.forEach((item) => observer.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add("in"));
+}
+
+// Animated number counters (count up when they scroll into view).
+const counters = document.querySelectorAll(".stat[data-count]");
+if ("IntersectionObserver" in window && !reduceMotion) {
+  counters.forEach((el) => {
+    el.textContent = (el.dataset.prefix || "") + "0" + (el.dataset.suffix || "");
+  });
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      counterObserver.unobserve(el);
+      const target = parseFloat(el.dataset.count);
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+      const duration = 1400;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + Math.round(target * eased).toLocaleString("en-AU") + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  counters.forEach((el) => counterObserver.observe(el));
 }
