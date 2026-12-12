@@ -1,5 +1,59 @@
 const ENQUIRY_EMAIL = "hello@estellestays.au";
 
+// Analytics (GA4-ready). Paste your Google Analytics 4 Measurement ID in GA4_ID
+// and the events below flow automatically into your property.
+const GA4_ID = "";
+window.dataLayer = window.dataLayer || [];
+function track(event, params) {
+  window.dataLayer.push(Object.assign({ event: event }, params || {}));
+  if (window.gtag) window.gtag("event", event, params || {});
+}
+if (GA4_ID) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+  document.head.appendChild(s);
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA4_ID);
+}
+
+// Track clicks: phone calls, call-to-action buttons and content links.
+document.addEventListener("click", (event) => {
+  const a = event.target.closest("a");
+  if (!a) return;
+  const label = (a.textContent || "").trim().slice(0, 60);
+  const href = a.getAttribute("href");
+  if (href && href.startsWith("tel:")) {
+    track("call_click", { number: href.replace("tel:", "") });
+  } else if (a.classList.contains("btn")) {
+    track("cta_click", { label: label, url: href });
+  } else if (a.classList.contains("more")) {
+    track("link_click", { label: label, url: href });
+  }
+});
+
+// Scroll depth (25/50/75/100%) to see how far down each page people read.
+const depthSeen = {};
+window.addEventListener("scroll", () => {
+  const doc = document.documentElement;
+  const pct = Math.round(((doc.scrollTop + doc.clientHeight) / doc.scrollHeight) * 100);
+  [25, 50, 75, 100].forEach((m) => {
+    if (pct >= m && !depthSeen[m]) {
+      depthSeen[m] = true;
+      track("scroll_depth", { depth: m, page: location.pathname });
+    }
+  });
+}, { passive: true });
+
+// Form engagement: first time someone starts typing in an enquiry form.
+document.querySelectorAll("form.enquiry input, form.enquiry select, form.enquiry textarea").forEach((el) => {
+  el.addEventListener("focus", () => {
+    const form = el.closest("form");
+    track("form_engagement", { form: (form && form.dataset.subject) || "enquiry" });
+  }, { once: true });
+});
+
 document.documentElement.classList.add("js");
 
 const toggle = document.querySelector(".nav-toggle");
@@ -25,6 +79,7 @@ document.querySelectorAll("form.enquiry").forEach((form) => {
     }
     const subject = encodeURIComponent((form.dataset.subject || "Website enquiry"));
     const body = encodeURIComponent(lines.join("\n"));
+    track("form_submit", { form: form.dataset.subject || "Website enquiry" });
     window.location.href = "mailto:" + ENQUIRY_EMAIL + "?subject=" + subject + "&body=" + body;
     if (status) {
       status.textContent = "Your email app should open with your message. If it does not, write to " + ENQUIRY_EMAIL + " directly.";

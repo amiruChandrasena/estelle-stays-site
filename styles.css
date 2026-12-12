@@ -218,3 +218,10 @@ dialog.lightbox .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
 .partner-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .partner-label { color: #cfd4c0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
 .stat-sh { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 24px; color: var(--olive-800); line-height: 1.15; }
+
+/* Comparison table (fees page) */
+table.cmp { width: 100%; border-collapse: collapse; margin: 26px 0; font-size: 15px; }
+table.cmp th, table.cmp td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.cmp thead th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--gold); }
+table.cmp td:first-child { color: var(--muted); font-weight: 600; }
+table.cmp tbody tr:last-child td { border-bottom: 0; }
