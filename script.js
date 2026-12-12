@@ -2,7 +2,7 @@ const ENQUIRY_EMAIL = "hello@estellestays.au";
 
 // Analytics (GA4-ready). Paste your Google Analytics 4 Measurement ID in GA4_ID
 // and the events below flow automatically into your property.
-const GA4_ID = "";
+const GA4_ID = "G-44KZPHKJWJ";
 window.dataLayer = window.dataLayer || [];
 function track(event, params) {
   window.dataLayer.push(Object.assign({ event: event }, params || {}));
